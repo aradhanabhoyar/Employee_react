@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
   const [credientials, setCredientials] = useState({
@@ -8,7 +8,7 @@ function Login() {
     password: "",
   });
 
-  const nevigate=useNavigate();
+  const nevigate = useNavigate();
 
   const inputHandler = (e) => {
     const { name, value } = e.target;
@@ -18,8 +18,6 @@ function Login() {
   const login = async (e) => {
     e.preventDefault();
 
-    // api call
-
     try {
       const response = await axios.post("http://localhost:8080/login", {
         email: credientials.email,
@@ -27,11 +25,11 @@ function Login() {
       });
       console.log(response.data);
 
-      if (response.data.id>0) {
-       nevigate("/dashboard")
+      if (response.data.id > 0) {
+        nevigate("/dashboard");
       } else {
-        alert("Invlaid Credientials");
-         nevigate("/login")
+        alert("Invalid Credentials");
+        nevigate("/login");
       }
     } catch (error) {
       console.error(error);
@@ -41,6 +39,28 @@ function Login() {
 
   return (
     <>
+       {/* Navbar */}
+      <nav className="flex items-center justify-between px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg">
+        <div className="text-2xl font-bold text-black tracking-wide">
+          Employee Management
+        </div>
+        <div className="space-x-4">
+          <Link
+            to="/login"
+            className="px-4 py-2 rounded-md text-black font-medium border border-white/40 hover:bg-white/20 transition-colors"
+          >
+            Login
+          </Link>
+          <Link
+            to="/register"
+            className="px-4 py-2 rounded-md text-black font-medium border border-white/40 hover:bg-white/20 transition-colors"
+          >
+            Register
+          </Link>
+        </div>
+      </nav>
+
+      {/* Login Form */}
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 py-12 px-4">
         <div className="w-full max-w-md bg-white/80 rounded-xl shadow-lg p-8 backdrop-blur-md">
           <h2 className="text-3xl font-bold text-center text-blue-700 mb-6">
